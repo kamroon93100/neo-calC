@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CALC - Neo-Mint Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#44e2cd",
+                        "tertiary": "#ffd9c1",
+                        "outline-variant": "#3d4a3e",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "on-tertiary-fixed-variant": "#6c3a0f",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#bccabb",
+                        "primary": "#6bfb9a",
+                        "secondary-fixed": "#62fae3",
+                        "on-tertiary": "#4f2500",
+                        "outline": "#869486",
+                        "on-primary-fixed-variant": "#005227",
+                        "surface-container-highest": "#353534",
+                        "surface-tint": "#4de082",
+                        "error": "#ffb4ab",
+                        "surface": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "inverse-primary": "#006d36",
+                        "tertiary-fixed": "#ffdcc6",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "on-primary": "#003919",
+                        "on-primary-container": "#005e2d",
+                        "on-tertiary-container": "#794418",
+                        "on-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "primary-container": "#4ade80",
+                        "background": "#131313",
+                        "on-secondary-fixed": "#00201c",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-container": "#004d44",
+                        "on-primary-fixed": "#00210c",
+                        "surface-bright": "#393939",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed-dim": "#4de082",
+                        "surface-dim": "#131313",
+                        "on-background": "#e5e2e1",
+                        "on-secondary": "#003731",
+                        "secondary-container": "#03c6b2",
+                        "surface-container": "#201f1f",
+                        "tertiary-container": "#ffb47f",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed": "#6dfe9c",
+                        "on-tertiary-fixed": "#301400",
+                        "keypad-base": "#005047"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "padding-button": "16px",
+                        "padding-card": "20px",
+                        "stack-gap": "8px",
+                        "gutter-grid": "12px",
+                        "margin-page": "24px"
+                    },
+                    "fontFamily": {
+                        "keypad-op": ["Montserrat"],
+                        "history-label": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "keypad-num": ["Montserrat"],
+                        "display-sm": ["Montserrat"],
+                        "caption": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "keypad-op": ["20px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "history-label": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "keypad-num": ["24px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "display-sm": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "caption": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    },
+                    "animation": {
+                        "slide-up-fade": "slideUpFade 0.6s ease-out forwards",
+                        "pop-in": "popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards"
+                    },
+                    "keyframes": {
+                        "slideUpFade": {
+                            "0%": { opacity: "0", transform: "translateY(20px)" },
+                            "100%": { opacity: "1", transform: "translateY(0)" }
+                        },
+                        "popIn": {
+                            "0%": { opacity: "0", transform: "scale(0.9) translateY(10px)" },
+                            "100%": { opacity: "1", transform: "scale(1) translateY(0)" }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Light mode overrides for neobrutal style */
+        html:not(.dark) {
+            --tw-bg-opacity: 1;
+            background-color: #f9f9f9;
+        }
+        html:not(.dark) .bg-surface { background-color: #f9f9f9; }
+        html:not(.dark) .bg-surface-container { background-color: #eeeeee; }
+        html:not(.dark) .bg-surface-container-low { background-color: #f3f3f3; }
+        html:not(.dark) .bg-surface-container-highest { background-color: #dadada; }
+        html:not(.dark) .text-on-surface { color: #131313; }
+        html:not(.dark) .text-on-surface-variant { color: #555555; }
+        html:not(.dark) .text-white { color: #131313; }
+        html:not(.dark) .bg-keypad-base { background-color: #94d82d; }
+        html:not(.dark) .bg-primary-container { background-color: #94d82d; }
+        html:not(.dark) .blob-bg { filter: brightness(1.2) saturate(0.5); }
+
+        .neobrutal-shadow { box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1); }
+        .neobrutal-shadow-lg { box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1); }
+        .key-shadow { box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 1); }
+        .key-active:active { transform: translate(3px, 3px); box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1); }
+        .key-hover:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1); }
+        .blob-bg { filter: brightness(0.4) saturate(0.8); }
+        .modal-overlay { backdrop-filter: blur(4px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1c1b1b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #353534; border-radius: 4px; }
+        .toggle-switch { width: 48px; height: 24px; background-color: #353534; border: 2px solid black; border-radius: 9999px; position: relative; cursor: pointer; transition: background-color 0.2s; }
+        .toggle-switch.active { background-color: #6bfb9a; }
+        html:not(.dark) .toggle-switch { background-color: #dadada; }
+        html:not(.dark) .toggle-switch.active { background-color: #94d82d; }
+        .toggle-knob { width: 18px; height: 18px; background-color: black; border-radius: 50%; position: absolute; top: 1px; left: 2px; transition: transform 0.2s; }
+        .toggle-switch.active .toggle-knob { transform: translateX(22px); background-color: #003919; }
+        html:not(.dark) .toggle-switch.active .toggle-knob { background-color: #131313; }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-container min-h-screen flex flex-col font-keypad-num overflow-hidden relative text-on-surface transition-colors duration-200">
+<div class="fixed inset-0 z-0">
+<img alt="Abstract organic blob pattern background" class="w-full h-full object-cover opacity-30 blob-bg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDItJ3qOsV9rJhLqcNwP75z1CszJk2e1h_C-j6nD78mzE9PcrJs5_mTvJ6ibAEbJkYskDWIplir93zzEh4kb27tZOgp6HcEP_MurwtahbO0xfDrltwJvCiUapPU0j5_a55WeKp6rN3unp_CRpTitktPpuoz3wb6hMao6VWrh4WD810HCJ463EvDnaSa2DsbxzOLylT57qVCt6rwnh0DWCZeqseTDIHXPz0i8G0owN1eHud4VjuwYy26POOhK0lnZUt7ndXxQoGm_1Bq"/>
+</div>
+<!-- Error Toast -->
+<div class="fixed top-8 left-1/2 -translate-x-1/2 z-[100] hidden" id="error-toast">
+<div class="bg-error-container border-[3px] border-black p-4 rounded-xl neobrutal-shadow flex items-center gap-3 animate-pop-in">
+<span class="material-symbols-outlined text-on-error-container font-bold">warning</span>
+<span class="text-on-error-container font-bold uppercase tracking-wider text-sm" id="error-message">Calculation Failed</span>
+<button class="ml-2 hover:opacity-70 transition-opacity" onclick="hideError()">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+<!-- Global Modal Container -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center p-6 modal-overlay" id="global-modal">
+<div class="absolute inset-0 bg-black/60" onclick="closeModal()"></div>
+<div class="relative w-full max-w-sm bg-surface-container border-[3px] border-black rounded-xl neobrutal-shadow-lg flex flex-col max-h-[85vh] animate-pop-in" id="modal-content-wrapper">
+<div class="p-4 border-b-[3px] border-black flex justify-between items-center bg-primary-container rounded-t-[9px]">
+<h2 class="font-display-sm text-lg font-black text-black tracking-tight uppercase" id="modal-title">MODAL</h2>
+<button class="material-symbols-outlined text-black font-bold p-1 hover:bg-black/10 rounded-lg" onclick="closeModal()">close</button>
+</div>
+<div class="p-4 overflow-y-auto flex-1 custom-scrollbar" id="modal-body"></div>
+<div class="p-4 border-t-[3px] border-black bg-surface-container-low rounded-b-[9px]" id="modal-footer"></div>
+</div>
+</div>
+<header class="relative z-10 pt-6 px-6 max-w-md mx-auto w-full flex justify-between items-center bg-transparent">
+<h1 class="font-display-sm text-display-sm font-black text-on-surface tracking-tighter">CALC</h1>
+<div class="flex gap-4">
+<button class="material-symbols-outlined p-2 rounded-lg text-on-surface hover:bg-surface-container-highest transition-colors active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-100" data-icon="history" onclick="openHistory()">history</button>
+<button class="material-symbols-outlined p-2 rounded-lg text-on-surface hover:bg-surface-container-highest transition-colors active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-100" data-icon="menu" onclick="openMenu()">menu</button>
+</div>
+</header>
+<main class="relative z-10 flex-1 flex items-center justify-center p-6 mb-20" id="calculator-view">
+<div class="w-full max-w-md bg-surface-container border-[3px] border-black rounded-xl neobrutal-shadow overflow-hidden flex flex-col animate-slide-up-fade">
+<div class="h-1/3 p-6 flex flex-col justify-end bg-surface-container-low border-b-[3px] border-black">
+<div class="text-right mb-2 text-on-surface-variant font-history-label text-history-label h-6 overflow-hidden" id="history-display"> </div>
+<div class="text-right text-on-surface font-display-lg text-display-lg overflow-hidden whitespace-nowrap" id="main-display">0</div>
+</div>
+<div class="p-4 bg-keypad-base grid grid-cols-4 gap-3">
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('DEL')">DEL</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('LOG')">LOG</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('∞')">∞</button>
+<button class="h-16 flex items-center justify-center bg-primary-container text-black border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('÷')">÷</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('1')">1</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('2')">2</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('3')">3</button>
+<button class="h-16 flex items-center justify-center bg-primary-container text-black border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('×')">×</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('4')">4</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('5')">5</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('6')">6</button>
+<button class="h-16 flex items-center justify-center bg-primary-container text-black border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('+')">+</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('7')">7</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('8')">8</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('9')">9</button>
+<button class="h-16 flex items-center justify-center bg-primary-container text-black border-[3px] border-black rounded-lg key-shadow font-keypad-op text-keypad-op key-hover key-active transition-all" onclick="handleInput('-')">-</button>
+<button class="col-span-2 h-16 flex items-center justify-center bg-primary-container text-black border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all uppercase font-black" onclick="calculateResult()">RESULT</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('0')">0</button>
+<button class="h-16 flex items-center justify-center bg-surface-container-highest text-white border-[3px] border-black rounded-lg key-shadow font-keypad-num text-keypad-num key-hover key-active transition-all" onclick="handleInput('.')">.</button>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-6 pb-6 h-24 rounded-t-xl border-t-4 border-black bg-surface-container shadow-[0_-4px_0_0_rgba(0,0,0,1)]">
+<button class="nav-btn flex flex-col items-center justify-center bg-primary-container text-on-primary-container border-2 border-black shadow-[2px_2px_0_0_rgba(0,0,0,1)] rounded-lg p-2 active:translate-y-0.5 active:shadow-[1px_1px_0_0_rgba(0,0,0,1)] transition-all" id="nav-calc" onclick="navigateTo('calc')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<span class="font-caption text-caption">CALC</span>
+</button>
+<button class="nav-btn flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest transition-colors rounded-lg transition-all active:translate-y-0.5" id="nav-lab" onclick="navigateTo('lab')">
+<span class="material-symbols-outlined">science</span>
+<span class="font-caption text-caption">LAB</span>
+</button>
+<button class="nav-btn flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest transition-colors rounded-lg transition-all active:translate-y-0.5" id="nav-settings" onclick="navigateTo('settings')">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-caption text-caption">SETTINGS</span>
+</button>
+</nav>
+<script>
+        let currentExpression = '0';
+        let isResultDisplayed = false;
+        let calculationsHistory = JSON.parse(localStorage.getItem('calcHistory') || '[]');
+
+        const mainDisplay = document.getElementById('main-display');
+        const historyDisplay = document.getElementById('history-display');
+        const globalModal = document.getElementById('global-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalFooter = document.getElementById('modal-footer');
+        const errorToast = document.getElementById('error-toast');
+
+        // App States
+        const appState = {
+            darkMode: true,
+            soundEffects: true,
+            hapticFeedback: true
+        };
+
+        // Audio Context for beeps
+        let audioCtx = null;
+        function playBeep() {
+            if (!appState.soundEffects) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.1);
+            } catch (e) { console.error("Audio error", e); }
+        }
+
+        function updateDisplay() {
+            mainDisplay.innerText = currentExpression;
+        }
+
+        function handleInput(char) {
+            playBeep();
+            hideError();
+            if (char === 'DEL') {
+                if (isResultDisplayed) {
+                    currentExpression = '0';
+                    isResultDisplayed = false;
+                } else if (currentExpression.length > 1) {
+                    currentExpression = currentExpression.slice(0, -1);
+                } else {
+                    currentExpression = '0';
+                }
+            } else {
+                if (isResultDisplayed && !isNaN(char)) {
+                    currentExpression = char;
+                    isResultDisplayed = false;
+                } else {
+                    if (currentExpression === '0' && char !== '.' && !isNaN(char)) {
+                        currentExpression = char;
+                    } else {
+                        currentExpression += char;
+                    }
+                    isResultDisplayed = false;
+                }
+            }
+            updateDisplay();
+        }
+
+        function showError(msg) {
+            const errorMsg = document.getElementById('error-message');
+            errorMsg.innerText = msg || 'Calculation Failed';
+            errorToast.classList.remove('hidden');
+            setTimeout(hideError, 4000);
+        }
+
+        function hideError() {
+            errorToast.classList.add('hidden');
+        }
+
+        function closeModal() {
+            globalModal.classList.add('hidden');
+            updateNavState('calc');
+        }
+
+        function navigateTo(tab) {
+            playBeep();
+            if (tab === 'calc') {
+                closeModal();
+            } else if (tab === 'lab') {
+                openLab();
+            } else if (tab === 'settings') {
+                openSettings();
+            }
+        }
+
+        function openHistory() {
+            playBeep();
+            showModal('History', renderHistoryHTML(), renderHistoryFooter());
+        }
+
+        function openLab() {
+            showModal('Calc Lab', renderLabHTML(), '');
+            updateNavState('lab');
+        }
+
+        function openSettings() {
+            showModal('Settings', renderSettingsHTML(), '');
+            updateNavState('settings');
+        }
+
+        function openMenu() {
+            playBeep();
+            showModal('Profile', renderProfileHTML(), '');
+        }
+
+        function showModal(title, bodyHtml, footerHtml) {
+            modalTitle.innerText = title;
+            modalBody.innerHTML = bodyHtml;
+            modalFooter.innerHTML = footerHtml || '';
+            modalFooter.classList.toggle('hidden', !footerHtml);
+            globalModal.classList.remove('hidden');
+        }
+
+        function updateNavState(activeTab) {
+            const tabs = ['calc', 'lab', 'settings'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === activeTab) {
+                    btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-2', 'border-black', 'shadow-[2px_2px_0_0_rgba(0,0,0,1)]');
+                    btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                    btn.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1";
+                } else {
+                    btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-2', 'border-black', 'shadow-[2px_2px_0_0_rgba(0,0,0,1)]');
+                    btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-highest');
+                    btn.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+        }
+
+        // Feature Implementations
+        function runUnitConvert() {
+            const val = parseFloat(document.getElementById('unit-input').value) || 0;
+            const from = document.getElementById('unit-from').value;
+            const to = document.getElementById('unit-to').value;
+            
+            // Base unit: Meters
+            let inMeters;
+            if(from === 'm') inMeters = val;
+            else if(from === 'ft') inMeters = val * 0.3048;
+            else if(from === 'in') inMeters = val * 0.0254;
+
+            let result;
+            if(to === 'm') result = inMeters;
+            else if(to === 'ft') result = inMeters / 0.3048;
+            else if(to === 'in') result = inMeters / 0.0254;
+
+            document.getElementById('unit-result').innerText = result.toFixed(4);
+        }
+
+        function runCurrencyConvert() {
+            const val = parseFloat(document.getElementById('curr-input').value) || 0;
+            const to = document.getElementById('curr-to').value;
+            const rates = { EUR: 0.92, GBP: 0.79, JPY: 151.42 };
+            document.getElementById('curr-result').innerText = (val * rates[to]).toFixed(2);
+        }
+
+        // Modal Content Renderers
+        function renderHistoryHTML() {
+            if (calculationsHistory.length === 0) {
+                return `<p class="text-on-surface-variant text-center italic font-history-label py-8">No calculations yet</p>`;
+            }
+            return calculationsHistory.slice().reverse().map(item => `
+                <div class="p-3 mb-2 bg-surface-container-low border-2 border-black rounded-lg key-shadow">
+                    <div class="text-on-surface-variant text-xs font-history-label mb-1">${item.expression}</div>
+                    <div class="text-on-surface font-bold text-lg text-right">= ${item.result}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderHistoryFooter() {
+            return `<button class="w-full py-2 bg-surface-container-highest border-[3px] border-black rounded-lg text-white font-bold text-sm key-shadow active:translate-y-0.5 active:shadow-none transition-all uppercase" onclick="clearHistory()">Clear All</button>`;
+        }
+
+        function clearHistory() {
+            playBeep();
+            calculationsHistory = [];
+            localStorage.setItem('calcHistory', '[]');
+            openHistory();
+        }
+
+        function renderProfileHTML() {
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 p-4 border-[3px] border-black bg-surface-container-low rounded-xl neobrutal-shadow">
+                        <div class="w-16 h-16 bg-primary border-[3px] border-black rounded-lg flex items-center justify-center font-black text-2xl text-black">JD</div>
+                        <div>
+                            <h3 class="font-black text-xl text-on-surface">Neo Dev</h3>
+                            <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Power User</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLabHTML() {
+            return `
+                <div class="space-y-6">
+                    <div class="space-y-3">
+                        <h4 class="font-black text-sm uppercase tracking-tighter text-secondary">Unit Converter</h4>
+                        <div class="p-4 border-[3px] border-black bg-surface-container-low rounded-xl space-y-3">
+                            <input type="number" id="unit-input" value="1" oninput="runUnitConvert()" class="w-full bg-surface-container-highest border-2 border-black p-2 font-bold focus:ring-0">
+                            <div class="grid grid-cols-2 gap-2">
+                                <select id="unit-from" onchange="runUnitConvert()" class="bg-surface-container-highest border-2 border-black p-2 font-bold text-xs uppercase">
+                                    <option value="m">Meters</option>
+                                    <option value="ft">Feet</option>
+                                    <option value="in">Inches</option>
+                                </select>
+                                <select id="unit-to" onchange="runUnitConvert()" class="bg-surface-container-highest border-2 border-black p-2 font-bold text-xs uppercase">
+                                    <option value="ft">Feet</option>
+                                    <option value="m">Meters</option>
+                                    <option value="in">Inches</option>
+                                </select>
+                            </div>
+                            <div class="pt-2 text-right border-t-2 border-black/10">
+                                <span class="text-xs font-black uppercase text-on-surface-variant">Result</span>
+                                <p class="text-xl font-black text-primary" id="unit-result">3.2808</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="font-black text-sm uppercase tracking-tighter text-secondary">Currency Swapper</h4>
+                        <div class="p-4 border-[3px] border-black bg-surface-container-low rounded-xl space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-xs">USD</span>
+                                <input type="number" id="curr-input" value="1" oninput="runCurrencyConvert()" class="flex-1 bg-surface-container-highest border-2 border-black p-2 font-bold focus:ring-0">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-xs uppercase">To</span>
+                                <select id="curr-to" onchange="runCurrencyConvert()" class="flex-1 bg-surface-container-highest border-2 border-black p-2 font-bold text-xs uppercase">
+                                    <option value="EUR">EUR (Euro)</option>
+                                    <option value="GBP">GBP (Pound)</option>
+                                    <option value="JPY">JPY (Yen)</option>
+                                </select>
+                            </div>
+                            <div class="pt-2 text-right border-t-2 border-black/10">
+                                <span class="text-xs font-black uppercase text-on-surface-variant">Estimate</span>
+                                <p class="text-xl font-black text-secondary" id="curr-result">0.92</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSettingsHTML() {
+            return `
+                <div class="space-y-6">
+                    <div class="space-y-4">
+                        <h4 class="font-black text-sm uppercase tracking-tighter text-primary">Appearance</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 border-[3px] border-black rounded-xl bg-surface-container-low">
+                                <span class="font-black text-sm">Dark Mode</span>
+                                <div class="toggle-switch ${appState.darkMode ? 'active' : ''}" onclick="toggleSetting(this, 'darkMode')">
+                                    <div class="toggle-knob"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="font-black text-sm uppercase tracking-tighter text-primary">Feedback</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 border-[3px] border-black rounded-xl bg-surface-container-low">
+                                <span class="font-black text-sm">Sound Effects</span>
+                                <div class="toggle-switch ${appState.soundEffects ? 'active' : ''}" onclick="toggleSetting(this, 'soundEffects')">
+                                    <div class="toggle-knob"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border-[3px] border-black rounded-xl bg-surface-container-low">
+                                <span class="font-black text-sm">Haptic Feedback</span>
+                                <div class="toggle-switch ${appState.hapticFeedback ? 'active' : ''}" onclick="toggleSetting(this, 'hapticFeedback')">
+                                    <div class="toggle-knob"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="resetData()" class="w-full mt-4 p-4 border-[3px] border-black bg-error-container text-on-error-container font-black text-sm uppercase tracking-widest neobrutal-shadow active:translate-y-0.5 active:shadow-none transition-all">
+                        Reset App Data
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleSetting(el, settingKey) {
+            playBeep();
+            appState[settingKey] = !appState[settingKey];
+            el.classList.toggle('active');
+            
+            if (settingKey === 'darkMode') {
+                document.documentElement.classList.toggle('dark', appState.darkMode);
+            }
+
+            if (appState.hapticFeedback && window.navigator.vibrate) {
+                window.navigator.vibrate(15);
+            }
+        }
+
+        function resetData() {
+            playBeep();
+            if(confirm("Are you sure you want to clear all history and settings?")) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+
+        async function calculateResult() {
+            playBeep();
+            if (currentExpression === '0' || !currentExpression) return;
+
+            const displayValue = currentExpression;
+            historyDisplay.innerText = displayValue;
+            
+            const expressionForBackend = displayValue
+                .replace(/×/g, '*')
+                .replace(/÷/g, '/')
+                .replace(/∞/g, 'Infinity')
+                .replace(/LOG/g, 'log');
+
+            try {
+                // Mock calculation for demo purposes if backend not available
+                // In a real environment, this would hit the actual /calculate endpoint
+                let result;
+                try {
+                    result = eval(expressionForBackend.replace(/log\(([^)]+)\)/g, "Math.log10($1)"));
+                } catch(e) {
+                    throw new Error("Syntax Error");
+                }
+                
+                const resStr = result.toString();
+                calculationsHistory.push({ expression: displayValue, result: resStr });
+                localStorage.setItem('calcHistory', JSON.stringify(calculationsHistory));
+
+                currentExpression = resStr;
+                isResultDisplayed = true;
+                updateDisplay();
+            } catch (error) {
+                console.error('[CALC ERROR]', error);
+                showError('Syntax or Connection Error');
+                isResultDisplayed = false; 
+            }
+        }
+
+        updateDisplay();
+    </script>
+</body></html>
