@@ -1,0 +1,64 @@
+/* 
+  Neobrutalist Calculator - Core Styles
+  Visual Style: Bold borders, hard shadows, Neo-Mint palette
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+:root {
+    --primary: #4ade80;
+    --primary-container: #1c3d2a;
+    --on-primary-container: #4ade80;
+    --surface: #131313;
+    --surface-bright: #393939;
+    --surface-container: #1c1b1b;
+    --on-surface: #f3f3f3;
+    --border-width: 3px;
+    --shadow-offset: 4px;
+    --shadow-offset-lg: 6px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--surface);
+    color: var(--on-surface);
+}
+
+/* Neobrutalist Utility Classes */
+.neo-border {
+    border: var(--border-width) solid #000;
+}
+
+.neo-shadow {
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 #000;
+}
+
+.neo-shadow-lg {
+    box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0 0 #000;
+}
+
+.neo-press:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 #000;
+}
+
+/* Custom Component Styles */
+.calc-display {
+    background: #1a1a1a;
+    min-height: 120px;
+}
+
+.nav-item.active {
+    background-color: var(--primary);
+    color: #000;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.overlay-panel {
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
